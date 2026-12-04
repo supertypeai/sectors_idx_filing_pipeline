@@ -88516,5 +88516,37 @@
         "IsHidden": false
       }
     ]
+  },
+  "2026-09:DGNS.JK": {
+    "scraped_at": "2026-12-04",
+    "items": [
+      {
+        "Id": "20260909205056-043/CORSEC/DGNS/IX/2026_en-us",
+        "ItemID": null,
+        "AnnouncementNo": "043/CORSEC/DGNS/IX/2026",
+        "PublishDate": "2026-09-09T20:50:56",
+        "Title": "Monthly Report of Securities Holders Registration",
+        "AnnouncementType": "",
+        "Code": "DGNS                                                                                                ",
+        "FormID": null,
+        "JmsxGroupId": "f-32146304-0",
+        "Jenis": "STOCK",
+        "Attachments": [
+          {
+            "PDFFilename": "460184e105_946296fa43.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202609/460184e105_946296fa43.pdf",
+            "IsAttachment": 0,
+            "OriginalFilename": "20260908_DGNS_Laporan Bulanan Registrasi Pemegang Efek/Perubahan Struktur Pemegang Saham_32146304.pdf"
+          }
+        ],
+        "PdfPath": "{\"JMSXGroupID\":\"f-32146304-0\",\"PDFFilename\":\"460184e105_946296fa43.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202609/460184e105_946296fa43.pdf\",\"IsAttachment\":\"0\",\"OriginalFilename\":\"20260908_DGNS_Laporan Bulanan Registrasi Pemegang Efek/Perubahan Struktur Pemegang Saham_32146304.pdf\"}",
+        "Perihal": null,
+        "Lang": null,
+        "KodeDivisi": null,
+        "Divisi": null,
+        "JenisEmiten": null,
+        "IsHidden": false
+      }
+    ]
   }
 }
