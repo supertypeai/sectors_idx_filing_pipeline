@@ -9,7 +9,7 @@ from .utils.controller_parser import parse_controller
 from src_v2.idx_pipeline.config.settings import TAVILY_API_KEY
 from src_v2.idx_pipeline.utils.helper import get_db
 from idx_pipeline.utils.log_setup import pdf_id
-from .audit import pop_check, marker, format_card, AMENDED, KEPT_AS_FILED
+from .audit import pop_check, marker, format_card, AMENDED, REVIEW_STATUSES
 
 import logging
 
@@ -266,7 +266,7 @@ def log_pdf_outcome(pdf_url: str, results: list[dict], check) -> None:
     if check is not None and check.status == AMENDED:
         LOGGER.info("%s\n%s", line, format_card(check, pdf_url))
 
-    elif check is not None and check.status == KEPT_AS_FILED:
+    elif check is not None and check.status in REVIEW_STATUSES:
         LOGGER.warning("%s\n%s", line, format_card(check, pdf_url))
 
     else:

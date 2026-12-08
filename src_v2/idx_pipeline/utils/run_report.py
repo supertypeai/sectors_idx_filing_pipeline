@@ -5,6 +5,8 @@ import json
 import logging
 import os
 
+from idx_pipeline.parser.audit import REVIEW_STATUSES
+
 
 LOGGER = logging.getLogger(__name__)
 
@@ -33,7 +35,7 @@ class RunSummary:
 
     @property
     def kept_as_filed(self) -> list[dict]:
-        return [entry for entry in self.flagged if entry.get("status") == "kept_as_filed"]
+        return [entry for entry in self.flagged if entry.get("status") in REVIEW_STATUSES]
 
 
 def ids(entries: list[dict]) -> str:

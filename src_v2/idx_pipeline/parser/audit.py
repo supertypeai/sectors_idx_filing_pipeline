@@ -5,6 +5,10 @@ RECONCILES = "reconciles"
 NOT_CHECKED = "not_checked"
 AMENDED = "amended"
 KEPT_AS_FILED = "kept_as_filed"
+PRICE_CLEARED = "price_cleared"
+
+# Inserted, but someone should look at it
+REVIEW_STATUSES = (KEPT_AS_FILED, PRICE_CLEARED)
 
 
 @dataclass
@@ -27,7 +31,7 @@ class HoldingsCheck:
 
     @property
     def is_flagged(self) -> bool:
-        return self.status in (AMENDED, KEPT_AS_FILED)
+        return self.status in (AMENDED, *REVIEW_STATUSES)
 
     def to_dict(self) -> dict:
         return {
@@ -82,16 +86,20 @@ def marker(check: HoldingsCheck | None) -> str:
         RECONCILES: "✓ reconciles",
         AMENDED: "✎ AMENDED",
         KEPT_AS_FILED: "⚠ kept as filed",
+        PRICE_CLEARED: "⚠ price cleared",
         NOT_CHECKED: "· holdings check n/a",
     }.get(check.status, "")
 
 
 def format_card(check: HoldingsCheck, pdf_url: str | None = None, indent: str = "    ") -> str:
-    lines = [
-        "flagged  : holding_before + net_shares ≠ holding_after",
-        f"           {sum_line(check)}",
-        f"wrong    : {check.wrong or 'unknown'}",
-    ]
+    if check.status == PRICE_CLEARED:
+        lines = ["flagged  : filed price far outside the market range"]
+    else:
+        lines = [
+            "flagged  : holding_before + net_shares ≠ holding_after",
+            f"           {sum_line(check)}",
+            f"wrong    : {check.wrong or 'unknown'}",
+        ]
 
     evidence = check.evidence or ["-"]
     lines.append(f"found by : {evidence[0]}")

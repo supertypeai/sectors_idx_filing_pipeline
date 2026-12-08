@@ -7,6 +7,7 @@ from idx_pipeline.downloader.pdf import (
     has_pending_downloads,
     load_pending_downloads,
 )
+from idx_pipeline.parser.audit import REVIEW_STATUSES
 from idx_pipeline.parser.runner import run_parser
 from idx_pipeline.parser.correction_detector import (
     detect_filing_correction,
@@ -102,7 +103,7 @@ def run_pipeline(
             len(downloader_ingestion),
             len(pdf_parsed_payload),
             sum(entry["status"] == "amended" for entry in flagged),
-            sum(entry["status"] == "kept_as_filed" for entry in flagged),
+            sum(entry["status"] in REVIEW_STATUSES for entry in flagged),
         )
 
     with stage(4, "DEDUP & ENRICH", logger):
