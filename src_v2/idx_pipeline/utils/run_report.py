@@ -34,7 +34,7 @@ class RunSummary:
         return [entry for entry in self.flagged if entry.get("status") == "amended"]
 
     @property
-    def kept_as_filed(self) -> list[dict]:
+    def needs_review(self) -> list[dict]:
         return [entry for entry in self.flagged if entry.get("status") in REVIEW_STATUSES]
 
 
@@ -48,14 +48,14 @@ def log_run_summary(summary: RunSummary, logger: logging.Logger = LOGGER) -> Non
     logger.info(
         "RUN SUMMARY  window %s\n"
         "    announcements %d | PDFs downloaded %d (queued for retry %d) | filings parsed %d\n"
-        "    amended %d (%s) | kept as filed %d (%s)\n"
+        "    amended %d (%s) | needs review (kept as filed / price cleared) %d (%s)\n"
         "    already in DB %d | %s %d filing(s), %d news | correction replacements %d\n"
         "    idx.co.id requests: %s",
         summary.window,
         summary.announcements, summary.pdfs_downloaded,
         summary.pdfs_queued, summary.filings_parsed,
         len(summary.amended), ids(summary.amended),
-        len(summary.kept_as_filed), ids(summary.kept_as_filed),
+        len(summary.needs_review), ids(summary.needs_review),
         summary.already_in_db, inserted, summary.filings_to_insert, summary.news,
         summary.replacements,
         summary.fetch,
@@ -91,11 +91,11 @@ def write_job_summary(summary: RunSummary) -> None:
         "",
         f"Window: **{summary.window}**",
         "",
-        "| Announcements | PDFs downloaded | Filings parsed | Amended | Kept as filed | Already in DB | Inserted | News |",
+        "| Announcements | PDFs downloaded | Filings parsed | Amended | Needs review | Already in DB | Inserted | News |",
         "|---|---|---|---|---|---|---|---|",
         f"| {summary.announcements} | {summary.pdfs_downloaded}"
         f"{f' ({summary.pdfs_queued} queued)' if summary.pdfs_queued else ''} "
-        f'| {summary.filings_parsed} | {len(summary.amended)} | {len(summary.kept_as_filed)} '
+        f'| {summary.filings_parsed} | {len(summary.amended)} | {len(summary.needs_review)} '
         f'| {summary.already_in_db} | {summary.filings_to_insert if summary.pushed_to_db else "dry run"} '
         f'| {summary.news} |',
         "",

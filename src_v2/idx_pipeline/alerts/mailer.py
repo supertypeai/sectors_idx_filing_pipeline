@@ -79,7 +79,7 @@ def send_alert(
             Destinations=[ALERT_TO_EMAIL],
             RawMessage={"Data": msg.as_string()},
         )
-        LOGGER.info("[ALERT] email sent (%d not inserted, %d kept as filed)", len(payload_alert), len(mismatch_alerts or []))
+        LOGGER.info("[ALERT] email sent (%d not inserted, %d need review)", len(payload_alert), len(mismatch_alerts or []))
 
     except ClientError as error:
         error_code = error.response["Error"].get("Code", "Unknown")

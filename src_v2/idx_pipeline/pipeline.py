@@ -99,7 +99,7 @@ def run_pipeline(
         summary.filings_parsed = len(pdf_parsed_payload)
 
         logger.info(
-            "[PARSE] %d PDF(s) → %d filing(s) | amended %d | kept as filed %d",
+            "[PARSE] %d PDF(s) → %d filing(s) | amended %d | needs review %d",
             len(downloader_ingestion),
             len(pdf_parsed_payload),
             sum(entry["status"] == "amended" for entry in flagged),
@@ -199,7 +199,7 @@ def run_pipeline(
             send_alert(
                 payload_alert=existing_not_inserted,
                 attachments_path=[not_inserted_path],
-                mismatch_alerts=summary.kept_as_filed,
+                mismatch_alerts=summary.needs_review,
             )
 
         if is_write_json:
