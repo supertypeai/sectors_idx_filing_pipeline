@@ -25,6 +25,7 @@ from .audit import (
     RECONCILES,
     AMENDED,
     KEPT_AS_FILED,
+    PRICE_CLEARED,
 )
 
 import fitz
@@ -686,7 +687,11 @@ def build_chained_filings(
     return results
 
 
-def check_filing(filing_record: dict, pdf_url: str) -> list[str]:
+def check_filing(
+    filing_record: dict,
+    pdf_url: str,
+    price_notes: list[str] | None = None,
+) -> list[str]:
     """
     The three checks mean different things, so they get different outcomes.
 
@@ -730,6 +735,14 @@ def check_filing(filing_record: dict, pdf_url: str) -> list[str]:
     ):
         check.status = RECONCILES
 
+    # A cleared price does not hold the filing back, it only needs a person to look
+    if price_notes:
+        check.evidence.extend(price_notes)
+
+        if check.status not in (AMENDED, KEPT_AS_FILED):
+            check.status = PRICE_CLEARED
+            check.action = "price set to NULL, filing inserted"
+
     record_check(pdf_url, check)
 
     return []
@@ -770,15 +783,11 @@ def parse_document(
         return [], reasons
 
     # The validator corrects price_transactions in place before enrichment.
-    reasons = validate_and_correct_transaction_prices(
+    price_notes = validate_and_correct_transaction_prices(
         transactions=price_transactions,
         symbol=extracted_data["symbol"],
-        holding_before=extracted_data.get("holding_before"),
-        holding_after=extracted_data.get("holding_after"),
+        filing=extracted_data,
     )
-
-    if reasons:
-        return [], reasons
 
     # The filter has to see every row at once - holding_before + net(all rows) ==
     # holding_after only reconciles across the whole document. Each filing below
@@ -788,7 +797,7 @@ def parse_document(
     enrich_transaction(extracted_data, "combine")
 
     # potentially change the price transaction on branch B 
-    reasons = check_filing(extracted_data, pdf_url)
+    reasons = check_filing(extracted_data, pdf_url, price_notes)
 
     if reasons:
         return [], reasons
