@@ -88548,5 +88548,37 @@
         "IsHidden": false
       }
     ]
+  },
+  "2026-12:AKPI.JK": {
+    "scraped_at": "2026-12-12",
+    "items": [
+      {
+        "Id": "20261203103909-072/CS/OL/XI/2026_en-us",
+        "ItemID": null,
+        "AnnouncementNo": "072/CS/OL/XI/2026",
+        "PublishDate": "2026-12-03T10:39:09",
+        "Title": "Monthly Report on Securities Holder Registration",
+        "AnnouncementType": "",
+        "Code": "AKPI                                                                                                ",
+        "FormID": null,
+        "JmsxGroupId": "f-5c65932c-62ed-416a-abb3-2ed4284a075d-1-1",
+        "Jenis": "STOCK",
+        "Attachments": [
+          {
+            "PDFFilename": "20261203_AKPI_E009_5c65932c-62ed-416a-abb3-2ed4284a075d-20261203103911.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261203_AKPI_E009_5c65932c-62ed-416a-abb3-2ed4284a075d-20261203103911.pdf",
+            "IsAttachment": 0,
+            "OriginalFilename": "20261203_AKPI_E009_5c65932c-62ed-416a-abb3-2ed4284a075d.pdf"
+          }
+        ],
+        "PdfPath": "{\"JMSXGroupID\":\"f-5c65932c-62ed-416a-abb3-2ed4284a075d-1-1\",\"PDFFilename\":\"20261203_AKPI_E009_5c65932c-62ed-416a-abb3-2ed4284a075d-20261203103911.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261203_AKPI_E009_5c65932c-62ed-416a-abb3-2ed4284a075d-20261203103911.pdf\",\"IsAttachment\":\"0\",\"OriginalFilename\":\"20261203_AKPI_E009_5c65932c-62ed-416a-abb3-2ed4284a075d.pdf\"}",
+        "Perihal": null,
+        "Lang": null,
+        "KodeDivisi": null,
+        "Divisi": null,
+        "JenisEmiten": null,
+        "IsHidden": false
+      }
+    ]
   }
 }
