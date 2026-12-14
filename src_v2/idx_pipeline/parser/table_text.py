@@ -16,6 +16,7 @@ COLUMNS = (
     "Tanggal Transaksi",
     "Tujuan Transaksi",
 )
+HEADER_LINE = " | ".join(COLUMNS)
 FIRST_WORDS = {column.split()[0] for column in COLUMNS}
 AMOUNT_COLUMN = COLUMNS.index("Jumlah Saham (Unit)")
 
@@ -109,4 +110,8 @@ def get_joined_table_text(pdf_local_path: str) -> str | None:
 
     lines = [" | ".join(" ".join(cell) or "-" for cell in row) for row in rows]
 
-    return "\n".join([cover_text, " | ".join(COLUMNS), *lines])
+    return "\n".join([cover_text, HEADER_LINE, *lines])
+
+
+def count_table_rows(joined_text: str) -> int:
+    return len(joined_text.split(f"{HEADER_LINE}\n", 1)[1].splitlines())

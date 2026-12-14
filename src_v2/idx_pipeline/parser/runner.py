@@ -19,7 +19,7 @@ from .audit import (
     RECONCILES,
 )
 from .price_validation import LOT_SIZE
-from .table_text import get_joined_table_text
+from .table_text import count_table_rows, get_joined_table_text
 
 from collections import Counter
 
@@ -125,6 +125,16 @@ def find_reread_problem(
     return None
 
 
+def read_table_text(pdf_local_path: str, pdf_url: str) -> str | None:
+    # The filing can already go in as filed, so a PDF that fails here must not cost it
+    try:
+        return get_joined_table_text(pdf_local_path)
+
+    except Exception:
+        LOGGER.warning("[PARSE] %s table could not be read", pdf_id(pdf_url), exc_info=True)
+        return None
+
+
 def retry_mismatch_with_llm(
     results: list[dict],
     check: HoldingsCheck,
@@ -138,6 +148,21 @@ def retry_mismatch_with_llm(
     filing that is wrong on paper. Returns the LLM's reading only when it proves the
     rows were lost, otherwise the filing and its check unchanged.
     """
+    table_text = read_table_text(pdf_local_path, pdf_url)
+    row_count = count_rows(results).total()
+
+    # Most mismatches are the filer's own mistake. Every re-read costs an LLM call and
+    # another download of the securities report, and it cannot find rows that are not there
+    if table_text and count_table_rows(table_text) <= row_count:
+        LOGGER.info(
+            "[PARSE] %s holdings do not add up, but no row is missing, kept as filed",
+            pdf_id(pdf_url)
+        )
+        check.evidence.append(
+            f"all {row_count} row(s) in the PDF were read, so the filing itself does not add up"
+        )
+        return results, check
+
     LOGGER.info(
         "[PARSE] %s holdings do not add up and could not be amended, re-reading with the LLM",
         pdf_id(pdf_url)
@@ -153,7 +178,7 @@ def retry_mismatch_with_llm(
                 pdf_url=pdf_url,
                 company_lookup=company_lookup,
                 timestamp=timestamp,
-                document_text=get_joined_table_text(pdf_local_path)
+                document_text=table_text
             )
             llm_check = pop_check(pdf_url)
 
@@ -169,7 +194,7 @@ def retry_mismatch_with_llm(
         if problem is None:
             LOGGER.info(
                 "[PARSE] %s LLM re-read adds up, rows %d → %d",
-                pdf_id(pdf_url), count_rows(results).total(), count_rows(llm_results).total()
+                pdf_id(pdf_url), row_count, count_rows(llm_results).total()
             )
             return llm_results, llm_check
 
