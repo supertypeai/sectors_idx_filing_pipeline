@@ -7,6 +7,16 @@ from idx_pipeline.utils.helper import get_db
 
 LOGGER = logging.getLogger(__name__)
 
+LOT_SIZE = 100
+MAX_PRICE_OVER_MARKET = 3
+SIGN_BY_TYPE = {"buy": 1, "sell": -1}
+
+# The form says "Unit" for holdings but some filers type lots. A holding in lots is
+# 1/100 of the share count its reported percentage implies. The band is wide because
+# the percentage has 2 decimals and the listed shares come from market cap / close
+LOTS_RATIO_RANGE = (Decimal("0.0075"), Decimal("0.0135"))
+MIN_UNIT_CHECK_PERCENTAGE = 0.05
+
 
 def get_daily_data(
     symbol: str,
@@ -24,6 +34,27 @@ def get_daily_data(
             .order("date")
         ),
     )
+
+
+def get_listed_shares(symbol: str, on_date: str) -> Decimal | None:
+    records = get_db(
+        table="idx_daily_data",
+        columns="market_cap, close",
+        query_modifier=lambda query: (
+            query
+            .eq("symbol", symbol)
+            .lte("date", on_date)
+            .gt("market_cap", 0)
+            .gt("close", 0)
+            .order("date", desc=True)
+            .limit(1)
+        ),
+    )
+
+    if not records:
+        return None
+
+    return parse_decimal(records[0]["market_cap"]) / parse_decimal(records[0]["close"])
 
 
 def get_date_window(
@@ -129,13 +160,110 @@ def get_holdings_change(
     return abs(after - before)
 
 
+def correct_holding_units(
+    filing: dict,
+    symbol: str,
+    transactions: list[dict],
+) -> None:
+    """
+    Holdings in lots show when holding / listed shares is about a hundredth of the
+    reported percentage. Nothing is changed unless the percentage says so
+    """
+    dates = [transaction["date"] for transaction in transactions if transaction.get("date")]
+    holding_keys = {
+        "holding_before": "share_percentage_before",
+        "holding_after": "share_percentage_after",
+    }
+
+    anchors = [
+        (filing[holding_key], filing[percentage_key])
+        for holding_key, percentage_key in holding_keys.items()
+        if filing.get(holding_key)
+        and (filing.get(percentage_key) or 0) >= MIN_UNIT_CHECK_PERCENTAGE
+    ]
+
+    if not dates or not anchors:
+        return
+
+    listed_shares = get_listed_shares(symbol, min(dates))
+
+    if not listed_shares:
+        return
+
+    ratios = [
+        parse_decimal(holding) / (listed_shares * parse_decimal(percentage) / 100)
+        for holding, percentage in anchors
+    ]
+
+    if not all(LOTS_RATIO_RANGE[0] <= ratio <= LOTS_RATIO_RANGE[1] for ratio in ratios):
+        return
+
+    for holding_key in holding_keys:
+        if filing.get(holding_key):
+            filing[holding_key] = int(filing[holding_key]) * LOT_SIZE
+
+    LOGGER.warning(
+        "[PARSE] %s: holdings are lots (about 1/100 of the reported %% of listed shares), "
+        "multiplied by %d",
+        symbol,
+        LOT_SIZE,
+    )
+
+
+def correct_lot_amounts(
+    transactions: list[dict],
+    holding_before: object,
+    holding_after: object,
+) -> None:
+    """
+    Some filers report lots. That shows when the rows add up to exactly a
+    hundredth of the holdings change, which no other misreading produces
+    """
+    if any(
+        transaction.get("type") not in SIGN_BY_TYPE
+        or transaction.get("amount_transacted") is None
+        for transaction in transactions
+    ):
+        return
+
+    before = parse_decimal(holding_before)
+    after = parse_decimal(holding_after)
+
+    if before is None or after is None:
+        return
+
+    net_shares = sum(
+        SIGN_BY_TYPE[transaction["type"]] * transaction["amount_transacted"]
+        for transaction in transactions
+    )
+
+    if net_shares and net_shares * LOT_SIZE == after - before:
+        for transaction in transactions:
+            transaction["amount_transacted"] *= LOT_SIZE
+
+        LOGGER.warning("[PARSE] share counts are lots, multiplied by %d", LOT_SIZE)
+
+
 def validate_and_correct_transaction_prices(
     transactions: list[dict],
     symbol: str,
+    filing: dict,
     market_window_days: int = 5,
-    holding_before: object = None,
-    holding_after: object = None,
 ) -> list[str]:
+    """
+    Corrects units and prices in place. Returns a note for every price it had to
+    clear, so the caller can flag the filing for review instead of dropping it
+    """
+    # First, because the unit price candidates below divide by the share count
+    correct_holding_units(filing, symbol, transactions)
+
+    holding_before = filing.get("holding_before")
+    holding_after = filing.get("holding_after")
+
+    correct_lot_amounts(transactions, holding_before, holding_after)
+
+    notes = []
+
     transaction_dates = [
         date.fromisoformat(transaction["date"])
         for transaction in transactions
@@ -252,6 +380,22 @@ def validate_and_correct_transaction_prices(
 
             continue
 
+        # A negotiated or nominal-price deal can sit anywhere in the market range's
+        # neighbourhood, so only a price far above it is cleared: that is a total
+        # value or another column in the price cell, not a trade. Transfers, grants
+        # and the like carry nominal prices, so only buy and sell rows are judged
+        if (
+            transaction.get("type") in SIGN_BY_TYPE
+            and reported_price > market_price_range[1] * MAX_PRICE_OVER_MARKET
+        ):
+            transaction["price"] = None
+            notes.append(
+                f"{symbol} {transaction_date}: filed price {reported_price} is more than "
+                f"{MAX_PRICE_OVER_MARKET}x the market high {market_price_range[1]} and no "
+                "reading of the row explains it, price cleared"
+            )
+            continue
+
         LOGGER.warning(
             "[PARSE] %s %s: filed price %s kept, outside market range %s",
             symbol,
@@ -260,4 +404,4 @@ def validate_and_correct_transaction_prices(
             f"{market_price_range[0]}–{market_price_range[1]}",
         )
 
-    return []
+    return notes

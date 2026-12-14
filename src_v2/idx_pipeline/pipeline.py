@@ -7,6 +7,7 @@ from idx_pipeline.downloader.pdf import (
     has_pending_downloads,
     load_pending_downloads,
 )
+from idx_pipeline.parser.audit import REVIEW_STATUSES
 from idx_pipeline.parser.runner import run_parser
 from idx_pipeline.parser.correction_detector import (
     detect_filing_correction,
@@ -98,11 +99,11 @@ def run_pipeline(
         summary.filings_parsed = len(pdf_parsed_payload)
 
         logger.info(
-            "[PARSE] %d PDF(s) → %d filing(s) | amended %d | kept as filed %d",
+            "[PARSE] %d PDF(s) → %d filing(s) | amended %d | needs review %d",
             len(downloader_ingestion),
             len(pdf_parsed_payload),
             sum(entry["status"] == "amended" for entry in flagged),
-            sum(entry["status"] == "kept_as_filed" for entry in flagged),
+            sum(entry["status"] in REVIEW_STATUSES for entry in flagged),
         )
 
     with stage(4, "DEDUP & ENRICH", logger):
@@ -198,7 +199,7 @@ def run_pipeline(
             send_alert(
                 payload_alert=existing_not_inserted,
                 attachments_path=[not_inserted_path],
-                mismatch_alerts=summary.kept_as_filed,
+                mismatch_alerts=summary.needs_review,
             )
 
         if is_write_json:

@@ -255,6 +255,9 @@ def compute_transactions(
     total_sell_shares = 0
     total_sell_value = 0.0
 
+    # Net shares of the rows that kept a price: a cleared row has no value to average
+    priced_net_shares = 0
+
     total_others_shares = 0
     total_others_value = 0.0
 
@@ -271,11 +274,13 @@ def compute_transactions(
             if transaction_type == 'buy':
                 total_buy_shares += amount
                 total_buy_value += value
+                priced_net_shares += amount if price else 0
                 has_buy_sell = True
 
             elif transaction_type == 'sell':
                 total_sell_shares += amount
                 total_sell_value += value
+                priced_net_shares -= amount if price else 0
                 has_buy_sell = True
 
             else:
@@ -295,8 +300,8 @@ def compute_transactions(
             else:
                 calculated_type = 'others'
 
-            if net_shares != 0:
-                weighted_average_price = abs(net_value / net_shares)
+            if priced_net_shares != 0:
+                weighted_average_price = abs(net_value / priced_net_shares)
 
             else:
                 weighted_average_price = 0.0
