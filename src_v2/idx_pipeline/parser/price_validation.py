@@ -244,6 +244,25 @@ def correct_lot_amounts(
         LOGGER.warning("[PARSE] share counts are lots, multiplied by %d", LOT_SIZE)
 
 
+def describe_price_over_market(
+    transaction: dict,
+    symbol: str,
+    market_price_range: tuple[Decimal, Decimal],
+) -> str:
+    lowest_price, highest_price = (
+        normalize_price(price) for price in market_price_range
+    )
+    filed_price = normalize_price(parse_decimal(transaction["price"]))
+    amount = transaction.get("amount_transacted") or 0
+    repo_note = " (repurchase agreement)" if transaction.get("repurchase_agreement") else ""
+
+    return (
+        f"{symbol} {transaction['date']}: {transaction['type']} {amount:,} shares{repo_note}, "
+        f"filed price {filed_price:,} is more than {MAX_PRICE_OVER_MARKET}x the market high "
+        f"(market range {lowest_price:,}–{highest_price:,}), check the PDF and enter it manually"
+    )
+
+
 def validate_and_correct_transaction_prices(
     transactions: list[dict],
     symbol: str,
@@ -251,8 +270,8 @@ def validate_and_correct_transaction_prices(
     market_window_days: int = 5,
 ) -> list[str]:
     """
-    Corrects units and prices in place. Returns a note for every price it had to
-    clear, so the caller can flag the filing for review instead of dropping it
+    Corrects units and prices in place. Returns a reason for every price too far above
+    the market to insert unseen, empty if the filing can go in
     """
     # First, because the unit price candidates below divide by the share count
     correct_holding_units(filing, symbol, transactions)
@@ -262,7 +281,7 @@ def validate_and_correct_transaction_prices(
 
     correct_lot_amounts(transactions, holding_before, holding_after)
 
-    notes = []
+    reasons = []
 
     transaction_dates = [
         date.fromisoformat(transaction["date"])
@@ -380,19 +399,16 @@ def validate_and_correct_transaction_prices(
 
             continue
 
-        # A negotiated or nominal-price deal can sit anywhere in the market range's
-        # neighbourhood, so only a price far above it is cleared: that is a total
-        # value or another column in the price cell, not a trade. Transfers, grants
-        # and the like carry nominal prices, so only buy and sell rows are judged
+        # A price this far above the market is either a typo or a real repo or takeover
+        # price, and only the PDF can tell them apart, so a person enters the filing by
+        # hand. Far below is normal for negotiated deals, and transfers and grants carry
+        # nominal prices, so neither is held back
         if (
             transaction.get("type") in SIGN_BY_TYPE
             and reported_price > market_price_range[1] * MAX_PRICE_OVER_MARKET
         ):
-            transaction["price"] = None
-            notes.append(
-                f"{symbol} {transaction_date}: filed price {reported_price} is more than "
-                f"{MAX_PRICE_OVER_MARKET}x the market high {market_price_range[1]} and no "
-                "reading of the row explains it, price cleared"
+            reasons.append(
+                describe_price_over_market(transaction, symbol, market_price_range)
             )
             continue
 
@@ -404,4 +420,4 @@ def validate_and_correct_transaction_prices(
             f"{market_price_range[0]}–{market_price_range[1]}",
         )
 
-    return notes
+    return reasons

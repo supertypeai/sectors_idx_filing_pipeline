@@ -229,11 +229,14 @@ def parser_with_llm(
             f"company '{response.get('company_name')}' might not in company_map.json"
         ]
 
-    price_notes = validate_and_correct_transaction_prices(
+    reasons = validate_and_correct_transaction_prices(
         transactions=response.get('price_transaction') or [],
         symbol=symbol,
         filing=response,
     )
+
+    if reasons:
+        return [], reasons
 
     extracted_data = enrich(
         result=response,
@@ -244,7 +247,7 @@ def parser_with_llm(
     # run_ammend looks up the holder's previous filing by timestamp
     extracted_data['timestamp'] = timestamp
 
-    reasons = check_filing(extracted_data, pdf_url, price_notes)
+    reasons = check_filing(extracted_data, pdf_url)
 
     if reasons:
         return [], reasons

@@ -9,7 +9,7 @@ from .utils.controller_parser import parse_controller
 from src_v2.idx_pipeline.config.settings import TAVILY_API_KEY
 from src_v2.idx_pipeline.utils.helper import get_db
 from idx_pipeline.utils.log_setup import pdf_id
-from .audit import pop_check, marker, format_card, AMENDED, REVIEW_STATUSES
+from .audit import pop_check, marker, format_card, AMENDED, KEPT_AS_FILED
 
 import logging
 
@@ -21,10 +21,12 @@ ALERT_PATH = 'data_v2/alert/not_inserted.json'
 # The LLM re-reads the document, so it can only help where the document holds the
 # answer and our extraction fell short. A stale company_map and a filing that is
 # genuinely about a non-common instrument are not extraction problems - re-parsing
-# either one just burns a call and fails the same way.
+# either one just burns a call and fails the same way. A price far above the market
+# needs a person to check the PDF.
 NOT_RETRYABLE = (
     'company_map.json',
     'classification shares',
+    "x the market high",
 )
 
 
@@ -266,7 +268,7 @@ def log_pdf_outcome(pdf_url: str, results: list[dict], check) -> None:
     if check is not None and check.status == AMENDED:
         LOGGER.info("%s\n%s", line, format_card(check, pdf_url))
 
-    elif check is not None and check.status in REVIEW_STATUSES:
+    elif check is not None and check.status == KEPT_AS_FILED:
         LOGGER.warning("%s\n%s", line, format_card(check, pdf_url))
 
     else:
