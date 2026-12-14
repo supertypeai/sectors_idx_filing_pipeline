@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 import logging
 
+from idx_pipeline.parser.utils.helper import normalize_holder_name
 from idx_pipeline.utils.helper import get_db
 
 
@@ -160,6 +161,52 @@ def get_holdings_change(
     return abs(after - before)
 
 
+def looks_like_lots(
+    holding: object,
+    percentage: object,
+    listed_shares: Decimal,
+) -> bool:
+    ratio = parse_decimal(holding) / (listed_shares * parse_decimal(percentage) / 100)
+
+    return LOTS_RATIO_RANGE[0] <= ratio <= LOTS_RATIO_RANGE[1]
+
+
+def is_holding_confirmed_in_shares(
+    filing: dict,
+    symbol: str,
+    listed_shares: Decimal,
+) -> bool:
+    """
+    True when an earlier filing of the same holder ends on this filing's holding_before
+    and its own percentage fits that number as shares
+    """
+    if not filing.get("holding_before") or not filing.get("holder_name"):
+        return False
+
+    records = get_db(
+        table="idx_filings",
+        columns="holding_after, share_percentage_after",
+        query_modifier=lambda query: (
+            query
+            .eq("symbol", symbol)
+            .eq("holder_name", normalize_holder_name(filing["holder_name"].title()))
+            .eq("holding_after", filing["holding_before"])
+            .gte("share_percentage_after", MIN_UNIT_CHECK_PERCENTAGE)
+        ),
+    )
+
+    # An earlier filing can be in lots itself, then it confirms nothing. A count that is
+    # really in shares only looks like lots once it is divided by the lot size
+    return any(
+        looks_like_lots(
+            parse_decimal(record["holding_after"]) / LOT_SIZE,
+            record["share_percentage_after"],
+            listed_shares,
+        )
+        for record in records
+    )
+
+
 def correct_holding_units(
     filing: dict,
     symbol: str,
@@ -190,12 +237,19 @@ def correct_holding_units(
     if not listed_shares:
         return
 
-    ratios = [
-        parse_decimal(holding) / (listed_shares * parse_decimal(percentage) / 100)
+    if not all(
+        looks_like_lots(holding, percentage, listed_shares)
         for holding, percentage in anchors
-    ]
+    ):
+        return
 
-    if not all(LOTS_RATIO_RANGE[0] <= ratio <= LOTS_RATIO_RANGE[1] for ratio in ratios):
+    # 24% typed for 0.24% is off by the same hundredth as lots are
+    if is_holding_confirmed_in_shares(filing, symbol, listed_shares):
+        LOGGER.warning(
+            "[PARSE] %s: reported %% is about 100x too high, holdings match the previous "
+            "filing and are kept",
+            symbol,
+        )
         return
 
     for holding_key in holding_keys:
