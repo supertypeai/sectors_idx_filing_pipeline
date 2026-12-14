@@ -2,16 +2,29 @@ from typing import Optional
 from tavily import TavilyClient
 
 from .core import parser_new_document 
-from .llm_parser import parser_with_llm
+from .llm_parser import parser_with_llm, get_texts
 from idx_pipeline.utils.helper import open_json, write_json
 from .utils.helper import *
 from .utils.controller_parser import parse_controller
 from src_v2.idx_pipeline.config.settings import TAVILY_API_KEY
 from src_v2.idx_pipeline.utils.helper import get_db
 from idx_pipeline.utils.log_setup import pdf_id
-from .audit import pop_check, marker, format_card, AMENDED, KEPT_AS_FILED
+from .audit import (
+    HoldingsCheck,
+    pop_check,
+    marker,
+    format_card,
+    AMENDED,
+    KEPT_AS_FILED,
+    RECONCILES,
+)
+from .price_validation import LOT_SIZE
+from .table_text import get_joined_table_text
+
+from collections import Counter
 
 import logging
+import re
 
 
 LOGGER = logging.getLogger(__name__)
@@ -28,6 +41,10 @@ NOT_RETRYABLE = (
     'classification shares',
     "x the market high",
 )
+
+# The LLM does not read a document the same way every time. Every reading is
+# verified, so another try can only help
+MAX_LLM_REREADS = 3
 
 
 def push_alert(alert: dict):
@@ -46,6 +63,121 @@ def is_retryable(reasons: list[str]) -> bool:
         for reason in reasons
         for marker in NOT_RETRYABLE
     )
+
+
+def count_rows(results: list[dict]) -> Counter:
+    return Counter(
+        tuple(transaction.get(key) for key in ("type", "amount_transacted", "price", "date"))
+        for result in results
+        for transaction in result["price_transaction"]
+    )
+
+
+def are_amounts_in_document(results: list[dict], document_text: str) -> bool:
+    document_numbers = {
+        int(number.replace(".", ""))
+        for number in re.findall(r"\d{1,3}(?:\.\d{3})+|\d+", document_text)
+    }
+
+    # Rows filed in lots are already multiplied by the time they get here
+    return all(
+        amount in document_numbers or amount / LOT_SIZE in document_numbers
+        for result in results
+        for amount in (
+            transaction.get("amount_transacted")
+            for transaction in result["price_transaction"]
+        )
+        if amount is not None
+    )
+
+
+def find_reread_problem(
+    results: list[dict],
+    check: HoldingsCheck,
+    llm_results: list[dict],
+    llm_check: HoldingsCheck | None,
+    pdf_local_path: str,
+) -> str | None:
+    """
+    Why the LLM's reading cannot replace the first one, None if it can
+    """
+    if not llm_results or llm_check is None:
+        return "nothing extracted"
+
+    if llm_check.status != RECONCILES:
+        return "its rows do not add up either"
+
+    # The sum only proves the share counts. The LLM can also give a row its
+    # neighbour's price, or make a filer's own typo add up by changing a number,
+    # so it may only add rows, and only with share counts that are in the PDF
+    if (
+        llm_check.holding_before != check.holding_before
+        or llm_check.filed_holding_after != check.filed_holding_after
+    ):
+        return "it read different holdings"
+
+    if count_rows(results) - count_rows(llm_results):
+        return "it changed rows the first parser had read"
+
+    if not are_amounts_in_document(llm_results, get_texts(pdf_local_path)):
+        return "it returned share counts that are not in the PDF"
+
+    return None
+
+
+def retry_mismatch_with_llm(
+    results: list[dict],
+    check: HoldingsCheck,
+    pdf_local_path: str,
+    pdf_url: str,
+    company_lookup: dict,
+    timestamp: str | None,
+) -> tuple[list[dict], HoldingsCheck]:
+    """
+    The regex parser can lose rows split over a page break, which looks the same as a
+    filing that is wrong on paper. Returns the LLM's reading only when it proves the
+    rows were lost, otherwise the filing and its check unchanged.
+    """
+    LOGGER.info(
+        "[PARSE] %s holdings do not add up and could not be amended, re-reading with the LLM",
+        pdf_id(pdf_url)
+    )
+
+    problem = None
+
+    for attempt in range(1, MAX_LLM_REREADS + 1):
+        # The filing can already go in as filed, so a failing retry must not cost it
+        try:
+            llm_results, reasons = parser_with_llm(
+                pdf_local_path=pdf_local_path,
+                pdf_url=pdf_url,
+                company_lookup=company_lookup,
+                timestamp=timestamp,
+                document_text=get_joined_table_text(pdf_local_path)
+            )
+            llm_check = pop_check(pdf_url)
+
+            problem = "; ".join(dict.fromkeys(reasons)) or find_reread_problem(
+                results, check, llm_results, llm_check, pdf_local_path
+            )
+
+        except Exception as error:
+            LOGGER.warning("[PARSE] %s LLM re-read failed", pdf_id(pdf_url), exc_info=True)
+            pop_check(pdf_url)
+            problem = f"failed ({type(error).__name__})"
+
+        if problem is None:
+            LOGGER.info(
+                "[PARSE] %s LLM re-read adds up, rows %d → %d",
+                pdf_id(pdf_url), count_rows(results).total(), count_rows(llm_results).total()
+            )
+            return llm_results, llm_check
+
+        LOGGER.debug("%s LLM re-read %d not used: %s", pdf_id(pdf_url), attempt, problem)
+
+    check.evidence.append(f"LLM re-read {MAX_LLM_REREADS} times, not used: {problem}")
+
+    return results, check
 
 
 def detect_tags(
@@ -306,6 +438,7 @@ def run_parser(downloader_ingestion: list[dict]) -> tuple[list[dict], list[dict]
         type_document = record.get('type')  # return only idx or non_idx
 
         LOGGER.debug("parsing pdf_url: %s", pdf_url)
+        is_regex_result = False
         
         if type_document == 'idx':
             results, reasons = parser_new_document(
@@ -314,6 +447,8 @@ def run_parser(downloader_ingestion: list[dict]) -> tuple[list[dict], list[dict]
                 company_lookup=company_lookup,
                 timestamp=timestamp
             )
+
+            is_regex_result = bool(results)
 
             # The regex parser reads a fixed layout. When it comes up short the data
             # is still on the page, so hand the same PDF to the LLM before giving up
@@ -344,6 +479,16 @@ def run_parser(downloader_ingestion: list[dict]) -> tuple[list[dict], list[dict]
             continue
 
         check = pop_check(pdf_url)
+
+        if is_regex_result and check is not None and check.status == KEPT_AS_FILED:
+            results, check = retry_mismatch_with_llm(
+                results=results,
+                check=check,
+                pdf_local_path=pdf_local_path,
+                pdf_url=pdf_url,
+                company_lookup=company_lookup,
+                timestamp=timestamp
+            )
 
         if not results:
             # No reasons means nothing went wrong the holdings were unchanged, so

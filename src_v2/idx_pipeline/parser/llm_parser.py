@@ -17,6 +17,7 @@ from idx_pipeline.parser.core import (
     check_filing
 )
 from idx_pipeline.parser.price_validation import validate_and_correct_transaction_prices
+from idx_pipeline.parser.table_text import is_english_copy
 from idx_pipeline.parser.utils.helper import compute_transactions
 
 import time 
@@ -41,7 +42,14 @@ def get_texts(pdf_local_path: str) -> str:
     text = ''
     
     for page in doc:
-        text += page.get_text()
+        page_text = page.get_text()
+
+        # The IDX form repeats itself in English, and the LLM then often returns
+        # every row twice. An English-only document has nothing before it, so it stays
+        if text and is_english_copy(page_text):
+            break
+
+        text += page_text
 
     return text 
 
@@ -183,12 +191,14 @@ def parser_with_llm(
     pdf_url: str,
     company_lookup: dict,
     timestamp: str | None = None,
+    document_text: str | None = None,
 ) -> tuple[list[dict], list[str]]:
     """
     Returns (filings, reasons). Reasons are empty on success. Alerting is the
     caller's job - this is already the last resort, so any reason here is final.
+    document_text replaces the PDF's own text when the caller has a cleaner version.
     """
-    document_text = get_texts(pdf_local_path)
+    document_text = document_text or get_texts(pdf_local_path)
 
     response = extract_with_llm(
         document_text=document_text,
