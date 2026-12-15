@@ -88580,5 +88580,43 @@
         "IsHidden": false
       }
     ]
+  },
+  "2026-10:LOPI.JK": {
+    "scraped_at": "2026-12-15",
+    "items": [
+      {
+        "Id": "20261009155450-0126/SK-DIR/LPI/X/2026_en-us",
+        "ItemID": null,
+        "AnnouncementNo": "0126/SK-DIR/LPI/X/2026",
+        "PublishDate": "2026-10-09T15:54:50",
+        "Title": "Monthly Report of Securities Holders Registration",
+        "AnnouncementType": "",
+        "Code": "LOPI                                                                                                ",
+        "FormID": null,
+        "JmsxGroupId": "f-32165055-0",
+        "Jenis": "STOCK",
+        "Attachments": [
+          {
+            "PDFFilename": "7f6fabb020_ad30007ecd.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/7f6fabb020_ad30007ecd.pdf",
+            "IsAttachment": 0,
+            "OriginalFilename": "20261009_LOPI_Laporan Bulanan Registrasi Pemegang Efek/Perubahan Struktur Pemegang Saham_32165055.pdf"
+          },
+          {
+            "PDFFilename": "05173c424d_bf2f6838fa.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/05173c424d_bf2f6838fa.pdf",
+            "IsAttachment": 1,
+            "OriginalFilename": "20261009_LOPI_Laporan Bulanan Registrasi Pemegang Efek/Perubahan Struktur Pemegang Saham_32165055_lamp1.pdf"
+          }
+        ],
+        "PdfPath": "[{\"JMSXGroupID\":\"f-32165055-0\",\"PDFFilename\":\"05173c424d_bf2f6838fa.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/05173c424d_bf2f6838fa.pdf\",\"IsAttachment\":\"1\",\"OriginalFilename\":\"20261009_LOPI_Laporan Bulanan Registrasi Pemegang Efek/Perubahan Struktur Pemegang Saham_32165055_lamp1.pdf\"},{\"JMSXGroupID\":\"f-32165055-0\",\"PDFFilename\":\"7f6fabb020_ad30007ecd.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202610/7f6fabb020_ad30007ecd.pdf\",\"IsAttachment\":\"0\",\"OriginalFilename\":\"20261009_LOPI_Laporan Bulanan Registrasi Pemegang Efek/Perubahan Struktur Pemegang Saham_32165055.pdf\"}]",
+        "Perihal": null,
+        "Lang": null,
+        "KodeDivisi": null,
+        "Divisi": null,
+        "JenisEmiten": null,
+        "IsHidden": false
+      }
+    ]
   }
 }
