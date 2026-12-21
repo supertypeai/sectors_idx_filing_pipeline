@@ -88618,5 +88618,43 @@
         "IsHidden": false
       }
     ]
+  },
+  "2026-12:SQMI.JK": {
+    "scraped_at": "2026-12-22",
+    "items": [
+      {
+        "Id": "20261210212803-054/Ext-WMI/XII/2026_en-us",
+        "ItemID": null,
+        "AnnouncementNo": "054/Ext-WMI/XII/2026",
+        "PublishDate": "2026-12-10T21:28:03",
+        "Title": "Monthly Report on Securities Holder Registration",
+        "AnnouncementType": "",
+        "Code": "SQMI                                                                                                ",
+        "FormID": null,
+        "JmsxGroupId": "f-4f81a059-172e-49db-9bf4-83f02a6fe7d5-1-1",
+        "Jenis": "STOCK",
+        "Attachments": [
+          {
+            "PDFFilename": "20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5-20261210212805.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5-20261210212805.pdf",
+            "IsAttachment": 0,
+            "OriginalFilename": "20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5.pdf"
+          },
+          {
+            "PDFFilename": "20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5_lamp1-20261210212806.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5_lamp1-20261210212806.pdf",
+            "IsAttachment": 1,
+            "OriginalFilename": "20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5_lamp1.pdf"
+          }
+        ],
+        "PdfPath": "[{\"JMSXGroupID\":\"f-4f81a059-172e-49db-9bf4-83f02a6fe7d5-1-1\",\"PDFFilename\":\"20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5_lamp1-20261210212806.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5_lamp1-20261210212806.pdf\",\"IsAttachment\":\"1\",\"OriginalFilename\":\"20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5_lamp1.pdf\"},{\"JMSXGroupID\":\"f-4f81a059-172e-49db-9bf4-83f02a6fe7d5-1-1\",\"PDFFilename\":\"20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5-20261210212805.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5-20261210212805.pdf\",\"IsAttachment\":\"0\",\"OriginalFilename\":\"20261210_SQMI_E009_4f81a059-172e-49db-9bf4-83f02a6fe7d5.pdf\"}]",
+        "Perihal": null,
+        "Lang": null,
+        "KodeDivisi": null,
+        "Divisi": null,
+        "JenisEmiten": null,
+        "IsHidden": false
+      }
+    ]
   }
 }
