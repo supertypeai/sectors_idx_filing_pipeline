@@ -88656,5 +88656,43 @@
         "IsHidden": false
       }
     ]
+  },
+  "2026-12:MAPI.JK": {
+    "scraped_at": "2026-12-29",
+    "items": [
+      {
+        "Id": "20261210113418-L144/EA/MAPI/E009/DPS/1226_en-us",
+        "ItemID": null,
+        "AnnouncementNo": "L144/EA/MAPI/E009/DPS/1226",
+        "PublishDate": "2026-12-10T11:34:18",
+        "Title": "Monthly Report on Securities Holder Registration",
+        "AnnouncementType": "",
+        "Code": "MAPI                                                                                                ",
+        "FormID": null,
+        "JmsxGroupId": "f-269703f2-ac48-4daf-ae75-e353c1887a06-1-1",
+        "Jenis": "STOCK",
+        "Attachments": [
+          {
+            "PDFFilename": "20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06-20261210113421.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06-20261210113421.pdf",
+            "IsAttachment": 0,
+            "OriginalFilename": "20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06.pdf"
+          },
+          {
+            "PDFFilename": "20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06_lamp1-20261210113421.pdf",
+            "FullSavePath": "https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06_lamp1-20261210113421.pdf",
+            "IsAttachment": 1,
+            "OriginalFilename": "20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06_lamp1.pdf"
+          }
+        ],
+        "PdfPath": "[{\"JMSXGroupID\":\"f-269703f2-ac48-4daf-ae75-e353c1887a06-1-1\",\"PDFFilename\":\"20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06_lamp1-20261210113421.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06_lamp1-20261210113421.pdf\",\"IsAttachment\":\"1\",\"OriginalFilename\":\"20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06_lamp1.pdf\"},{\"JMSXGroupID\":\"f-269703f2-ac48-4daf-ae75-e353c1887a06-1-1\",\"PDFFilename\":\"20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06-20261210113421.pdf\",\"FullSavePath\":\"https://www.idx.co.id/StaticData/NewsAndAnnouncement/ANNOUNCEMENTSTOCK/From_EREP/202612/20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06-20261210113421.pdf\",\"IsAttachment\":\"0\",\"OriginalFilename\":\"20261210_MAPI_E009_269703f2-ac48-4daf-ae75-e353c1887a06.pdf\"}]",
+        "Perihal": null,
+        "Lang": null,
+        "KodeDivisi": null,
+        "Divisi": null,
+        "JenisEmiten": null,
+        "IsHidden": false
+      }
+    ]
   }
 }
