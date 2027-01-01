@@ -1,9 +1,45 @@
 {
-  "GTRA.JK": {
-    "company_name": "PT Grahaprima Suksesmandiri Tbk",
-    "symbol": "GTRA.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Logistics & Deliveries"
+  "FUTR.JK": {
+    "company_name": "PT Futura Energi Global Tbk",
+    "symbol": "FUTR.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Media & Entertainment"
+  },
+  "INDY.JK": {
+    "company_name": "Indika Energy Tbk",
+    "symbol": "INDY.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "INET.JK": {
+    "company_name": "PT Sinergi Inti Andalan Prima Tbk",
+    "symbol": "INET.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Telecommunication"
+  },
+  "INRU.JK": {
+    "company_name": "Toba Pulp Lestari Tbk",
+    "symbol": "INRU.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "INTP.JK": {
+    "company_name": "Indocement Tunggal Prakarsa Tbk",
+    "symbol": "INTP.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "IPPE.JK": {
+    "company_name": "PT Indo Pureco Pratama Tbk",
+    "symbol": "IPPE.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "JSMR.JK": {
+    "company_name": "PT Jasa Marga Tbk",
+    "symbol": "JSMR.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Transportation Infrastructure"
   },
   "JSPT.JK": {
     "company_name": "Jakarta Setiabudi Internasional Tbk",
@@ -1127,449 +1163,11 @@
     "sector": "Financials",
     "sub_sector": "Financing Service"
   },
-  "FUTR.JK": {
-    "company_name": "PT Futura Energi Global Tbk",
-    "symbol": "FUTR.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Media & Entertainment"
-  },
-  "GDST.JK": {
-    "company_name": "Gunawan Dianjaya Steel Tbk",
-    "symbol": "GDST.JK",
+  "INCO.JK": {
+    "company_name": "Vale Indonesia Tbk",
+    "symbol": "INCO.JK",
     "sector": "Basic Materials",
     "sub_sector": "Basic Materials"
-  },
-  "GEMS.JK": {
-    "company_name": "Golden Energy Mines Tbk",
-    "symbol": "GEMS.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "GGRP.JK": {
-    "company_name": "PT Gunung Raja Paksi Tbk",
-    "symbol": "GGRP.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "GMTD.JK": {
-    "company_name": "Gowa Makassar Tourism Development Tbk",
-    "symbol": "GMTD.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
-  },
-  "GOLD.JK": {
-    "company_name": "PT Visi Telekomunikasi Infrastruktur Tbk",
-    "symbol": "GOLD.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Telecommunication"
-  },
-  "GPSO.JK": {
-    "company_name": "PT Geoprima Solusi Tbk",
-    "symbol": "GPSO.JK",
-    "sector": "Industrials",
-    "sub_sector": "Industrial Goods"
-  },
-  "GRIA.JK": {
-    "company_name": "PT Ingria Pratama Capitalindo Tbk",
-    "symbol": "GRIA.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
-  },
-  "GRPH.JK": {
-    "company_name": "PT Griptha Putra Persada Tbk",
-    "symbol": "GRPH.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Consumer Services"
-  },
-  "GSMF.JK": {
-    "company_name": "Equity Development Investment Tbk",
-    "symbol": "GSMF.JK",
-    "sector": "Financials",
-    "sub_sector": "Holding & Investment Companies"
-  },
-  "JSMR.JK": {
-    "company_name": "PT Jasa Marga Tbk",
-    "symbol": "JSMR.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Transportation Infrastructure"
-  },
-  "ADMG.JK": {
-    "company_name": "Polychem Indonesia Tbk",
-    "symbol": "ADMG.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "ADMR.JK": {
-    "company_name": "PT Alamtri Minerals Indonesia Tbk",
-    "symbol": "ADMR.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "ADRO.JK": {
-    "company_name": "Alamtri Resources Indonesia Tbk",
-    "symbol": "ADRO.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "AGRO.JK": {
-    "company_name": "PT Bank Raya Indonesia Tbk",
-    "symbol": "AGRO.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "AISA.JK": {
-    "company_name": "PT FKS Food Sejahtera Tbk",
-    "symbol": "AISA.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "AKRA.JK": {
-    "company_name": "PT AKR Corporindo Tbk.",
-    "symbol": "AKRA.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "AKSI.JK": {
-    "company_name": "PT Mineral Sumberdaya Mandiri Tbk",
-    "symbol": "AKSI.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Logistics & Deliveries"
-  },
-  "ALMI.JK": {
-    "company_name": "Alumindo Light Metal Industry Tbk",
-    "symbol": "ALMI.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "AMAG.JK": {
-    "company_name": "Asuransi Multi Artha Guna Tbk",
-    "symbol": "AMAG.JK",
-    "sector": "Financials",
-    "sub_sector": "Insurance"
-  },
-  "AMFG.JK": {
-    "company_name": "Asahimas Flat Glass Tbk",
-    "symbol": "AMFG.JK",
-    "sector": "Industrials",
-    "sub_sector": "Industrial Goods"
-  },
-  "AMOR.JK": {
-    "company_name": "PT Ashmore Asset Management Indonesia Tbk.",
-    "symbol": "AMOR.JK",
-    "sector": "Financials",
-    "sub_sector": "Investment Service"
-  },
-  "AMRT.JK": {
-    "company_name": "PT Sumber Alfaria Trijaya Tbk.",
-    "symbol": "AMRT.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Staples Retailing"
-  },
-  "APEX.JK": {
-    "company_name": "Apexindo Pratama Duta Tbk",
-    "symbol": "APEX.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "ARII.JK": {
-    "company_name": "Atlas Resources Tbk",
-    "symbol": "ARII.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "ARTA.JK": {
-    "company_name": "Arthavest Tbk",
-    "symbol": "ARTA.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Consumer Services"
-  },
-  "ARTI.JK": {
-    "company_name": "Ratu Prabu Energi Tbk",
-    "symbol": "ARTI.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "ASII.JK": {
-    "company_name": "Astra International Tbk",
-    "symbol": "ASII.JK",
-    "sector": "Industrials",
-    "sub_sector": "Multi-sector Holdings"
-  },
-  "AWAN.JK": {
-    "company_name": "PT Era Digital Media Tbk",
-    "symbol": "AWAN.JK",
-    "sector": "Technology",
-    "sub_sector": "Software & IT Services"
-  },
-  "AYAM.JK": {
-    "company_name": "PT Janu Putra Sejahtera Tbk.",
-    "symbol": "AYAM.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "BABP.JK": {
-    "company_name": "PT Bank MNC Internasional Tbk.",
-    "symbol": "BABP.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BABY.JK": {
-    "company_name": "PT Multitrend Indo Tbk.",
-    "symbol": "BABY.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Retailing"
-  },
-  "BACA.JK": {
-    "company_name": "PT Bank Capital Indonesia Tbk",
-    "symbol": "BACA.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BATA.JK": {
-    "company_name": "Sepatu Bata Tbk",
-    "symbol": "BATA.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Apparel & Luxury Goods"
-  },
-  "BDKR.JK": {
-    "company_name": "PT Berdikari Pondasi Perkasa Tbk.",
-    "symbol": "BDKR.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Heavy Constructions & Civil Engineering"
-  },
-  "BEBS.JK": {
-    "company_name": "PT Berkah Beton Sadaya Tbk",
-    "symbol": "BEBS.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "BELI.JK": {
-    "company_name": "PT Global Digital Niaga Tbk",
-    "symbol": "BELI.JK",
-    "sector": "Technology",
-    "sub_sector": "Software & IT Services"
-  },
-  "BELL.JK": {
-    "company_name": "PT Trisula Textile Industries Tbk",
-    "symbol": "BELL.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Apparel & Luxury Goods"
-  },
-  "BGTG.JK": {
-    "company_name": "PT Bank Ganesha Tbk.",
-    "symbol": "BGTG.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BIKE.JK": {
-    "company_name": "PT Sepeda Bersama Indonesia Tbk",
-    "symbol": "BIKE.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Leisure Goods"
-  },
-  "BIMA.JK": {
-    "company_name": "Primarindo Asia Infrastructure Tbk",
-    "symbol": "BIMA.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Apparel & Luxury Goods"
-  },
-  "BINA.JK": {
-    "company_name": "PT Bank Ina Perdana Tbk.",
-    "symbol": "BINA.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BIPI.JK": {
-    "company_name": "PT Astrindo Nusantara Infrastruktur Tbk.",
-    "symbol": "BIPI.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "BIPP.JK": {
-    "company_name": "Bhuwanatala Indah Permai Tbk",
-    "symbol": "BIPP.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
-  },
-  "BISI.JK": {
-    "company_name": "BISI INTERNATIONAL Tbk",
-    "symbol": "BISI.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "BKDP.JK": {
-    "company_name": "Bukit Darmo Property Tbk",
-    "symbol": "BKDP.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
-  },
-  "BLES.JK": {
-    "company_name": "PT Superior Prima Sukses Tbk",
-    "symbol": "BLES.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "BLTA.JK": {
-    "company_name": "Berlian Laju Tanker Tbk",
-    "symbol": "BLTA.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Logistics & Deliveries"
-  },
-  "BMAS.JK": {
-    "company_name": "PT Bank Maspion Indonesia Tbk.",
-    "symbol": "BMAS.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BMRI.JK": {
-    "company_name": "PT Bank Mandiri (Persero) Tbk",
-    "symbol": "BMRI.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BNII.JK": {
-    "company_name": "PT Bank Maybank Indonesia Tbk",
-    "symbol": "BNII.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BNLI.JK": {
-    "company_name": "Bank Permata Tbk",
-    "symbol": "BNLI.JK",
-    "sector": "Financials",
-    "sub_sector": "Banks"
-  },
-  "BOAT.JK": {
-    "company_name": "PT Newport Marine Services Tbk",
-    "symbol": "BOAT.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "BOGA.JK": {
-    "company_name": "PT Apollo Global Interactive Tbk",
-    "symbol": "BOGA.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Retailing"
-  },
-  "BPFI.JK": {
-    "company_name": "PT Woori Finance Indonesia Tbk",
-    "symbol": "BPFI.JK",
-    "sector": "Financials",
-    "sub_sector": "Financing Service"
-  },
-  "BPII.JK": {
-    "company_name": "PT Batavia Prosperindo Internasional Tbk.",
-    "symbol": "BPII.JK",
-    "sector": "Financials",
-    "sub_sector": "Holding & Investment Companies"
-  },
-  "BRAM.JK": {
-    "company_name": "Indo Kordsa Tbk",
-    "symbol": "BRAM.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Automobiles & Components"
-  },
-  "BRMS.JK": {
-    "company_name": "Bumi Resources Minerals Tbk",
-    "symbol": "BRMS.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "BRRC.JK": {
-    "company_name": "PT Raja Roti Cemerlang Tbk",
-    "symbol": "BRRC.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "BSML.JK": {
-    "company_name": "PT Bintang Samudera Mandiri Lines Tbk",
-    "symbol": "BSML.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "BTEL.JK": {
-    "company_name": "Bakrie Telecom Tbk",
-    "symbol": "BTEL.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Telecommunication"
-  },
-  "BUKK.JK": {
-    "company_name": "Bukaka Teknik Utama Tbk",
-    "symbol": "BUKK.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Heavy Constructions & Civil Engineering"
-  },
-  "BUMI.JK": {
-    "company_name": "Bumi Resources Tbk",
-    "symbol": "BUMI.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "BWPT.JK": {
-    "company_name": "Eagle High Plantations Tbk",
-    "symbol": "BWPT.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "CANI.JK": {
-    "company_name": "PT Capitol Nusantara Indonesia Tbk.",
-    "symbol": "CANI.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "CARS.JK": {
-    "company_name": "PT Industri dan Perdagangan Bintraco Dharma Tbk",
-    "symbol": "CARS.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Retailing"
-  },
-  "CASS.JK": {
-    "company_name": "Cahaya Aero Services Tbk",
-    "symbol": "CASS.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Transportation Infrastructure"
-  },
-  "CHEK.JK": {
-    "company_name": "PT Diastika Biotekindo Tbk",
-    "symbol": "CHEK.JK",
-    "sector": "Healthcare",
-    "sub_sector": "Healthcare Equipment & Providers"
-  },
-  "CHEM.JK": {
-    "company_name": "PT Chemstar Indonesia Tbk",
-    "symbol": "CHEM.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "CMPP.JK": {
-    "company_name": "PT AirAsia Indonesia Tbk",
-    "symbol": "CMPP.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Transportation"
-  },
-  "CNKO.JK": {
-    "company_name": "Exploitasi Energi Indonesia Tbk",
-    "symbol": "CNKO.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "COAL.JK": {
-    "company_name": "PT Black Diamond Resources Tbk",
-    "symbol": "COAL.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "COIN.JK": {
-    "company_name": "PT Indokripto Koin Semesta Tbk",
-    "symbol": "COIN.JK",
-    "sector": "Financials",
-    "sub_sector": "Holding & Investment Companies"
-  },
-  "CSIS.JK": {
-    "company_name": "PT Cahayasakti Investindo Sukses Tbk",
-    "symbol": "CSIS.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
   },
   "CTRA.JK": {
     "company_name": "Ciputra Development Tbk",
@@ -2297,41 +1895,11 @@
     "sector": "Energy",
     "sub_sector": "Oil, Gas & Coal"
   },
-  "PTIS.JK": {
-    "company_name": "Indo Straits Tbk",
-    "symbol": "PTIS.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "PTMR.JK": {
-    "company_name": "PT Master Print Tbk",
-    "symbol": "PTMR.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "PTPS.JK": {
-    "company_name": "PT Pulau Subur Tbk",
-    "symbol": "PTPS.JK",
+  "WAPO.JK": {
+    "company_name": "Wahana Pronatural Tbk",
+    "symbol": "WAPO.JK",
     "sector": "Consumer Non-Cyclicals",
     "sub_sector": "Food & Beverage"
-  },
-  "PTSP.JK": {
-    "company_name": "Pioneerindo Gourmet International Tbk",
-    "symbol": "PTSP.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Consumer Services"
-  },
-  "PURA.JK": {
-    "company_name": "PT Putra Rajawali Kencana Tbk",
-    "symbol": "PURA.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Logistics & Deliveries"
-  },
-  "WGSH.JK": {
-    "company_name": "PT Wira Global Solusi Tbk",
-    "symbol": "WGSH.JK",
-    "sector": "Technology",
-    "sub_sector": "Software & IT Services"
   },
   "YUPI.JK": {
     "company_name": "PT Yupi Indo Jelly Gum Tbk",
@@ -2393,6 +1961,18 @@
     "sector": "Consumer Non-Cyclicals",
     "sub_sector": "Tobacco"
   },
+  "WGSH.JK": {
+    "company_name": "PT Wira Global Solusi Tbk",
+    "symbol": "WGSH.JK",
+    "sector": "Technology",
+    "sub_sector": "Software & IT Services"
+  },
+  "WEGE.JK": {
+    "company_name": "PT Wijaya Karya Bangunan Gedung Tbk",
+    "symbol": "WEGE.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Heavy Constructions & Civil Engineering"
+  },
   "ABDA.JK": {
     "company_name": "Asuransi Bina Dana Arta Tbk",
     "symbol": "ABDA.JK",
@@ -2404,6 +1984,384 @@
     "symbol": "ADES.JK",
     "sector": "Consumer Non-Cyclicals",
     "sub_sector": "Food & Beverage"
+  },
+  "ADMG.JK": {
+    "company_name": "Polychem Indonesia Tbk",
+    "symbol": "ADMG.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "ADMR.JK": {
+    "company_name": "PT Alamtri Minerals Indonesia Tbk",
+    "symbol": "ADMR.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "ADRO.JK": {
+    "company_name": "Alamtri Resources Indonesia Tbk",
+    "symbol": "ADRO.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "AGRO.JK": {
+    "company_name": "PT Bank Raya Indonesia Tbk",
+    "symbol": "AGRO.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "AISA.JK": {
+    "company_name": "PT FKS Food Sejahtera Tbk",
+    "symbol": "AISA.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "AKRA.JK": {
+    "company_name": "PT AKR Corporindo Tbk.",
+    "symbol": "AKRA.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "AKSI.JK": {
+    "company_name": "PT Mineral Sumberdaya Mandiri Tbk",
+    "symbol": "AKSI.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Logistics & Deliveries"
+  },
+  "ALMI.JK": {
+    "company_name": "Alumindo Light Metal Industry Tbk",
+    "symbol": "ALMI.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "AMAG.JK": {
+    "company_name": "Asuransi Multi Artha Guna Tbk",
+    "symbol": "AMAG.JK",
+    "sector": "Financials",
+    "sub_sector": "Insurance"
+  },
+  "AMFG.JK": {
+    "company_name": "Asahimas Flat Glass Tbk",
+    "symbol": "AMFG.JK",
+    "sector": "Industrials",
+    "sub_sector": "Industrial Goods"
+  },
+  "AMOR.JK": {
+    "company_name": "PT Ashmore Asset Management Indonesia Tbk.",
+    "symbol": "AMOR.JK",
+    "sector": "Financials",
+    "sub_sector": "Investment Service"
+  },
+  "AMRT.JK": {
+    "company_name": "PT Sumber Alfaria Trijaya Tbk.",
+    "symbol": "AMRT.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Staples Retailing"
+  },
+  "APEX.JK": {
+    "company_name": "Apexindo Pratama Duta Tbk",
+    "symbol": "APEX.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "ARII.JK": {
+    "company_name": "Atlas Resources Tbk",
+    "symbol": "ARII.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "ARTA.JK": {
+    "company_name": "Arthavest Tbk",
+    "symbol": "ARTA.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Consumer Services"
+  },
+  "ARTI.JK": {
+    "company_name": "Ratu Prabu Energi Tbk",
+    "symbol": "ARTI.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "ASII.JK": {
+    "company_name": "Astra International Tbk",
+    "symbol": "ASII.JK",
+    "sector": "Industrials",
+    "sub_sector": "Multi-sector Holdings"
+  },
+  "AWAN.JK": {
+    "company_name": "PT Era Digital Media Tbk",
+    "symbol": "AWAN.JK",
+    "sector": "Technology",
+    "sub_sector": "Software & IT Services"
+  },
+  "AYAM.JK": {
+    "company_name": "PT Janu Putra Sejahtera Tbk.",
+    "symbol": "AYAM.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "BABP.JK": {
+    "company_name": "PT Bank MNC Internasional Tbk.",
+    "symbol": "BABP.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BABY.JK": {
+    "company_name": "PT Multitrend Indo Tbk.",
+    "symbol": "BABY.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Retailing"
+  },
+  "BACA.JK": {
+    "company_name": "PT Bank Capital Indonesia Tbk",
+    "symbol": "BACA.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BATA.JK": {
+    "company_name": "Sepatu Bata Tbk",
+    "symbol": "BATA.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Apparel & Luxury Goods"
+  },
+  "BDKR.JK": {
+    "company_name": "PT Berdikari Pondasi Perkasa Tbk.",
+    "symbol": "BDKR.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Heavy Constructions & Civil Engineering"
+  },
+  "BEBS.JK": {
+    "company_name": "PT Berkah Beton Sadaya Tbk",
+    "symbol": "BEBS.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "BELI.JK": {
+    "company_name": "PT Global Digital Niaga Tbk",
+    "symbol": "BELI.JK",
+    "sector": "Technology",
+    "sub_sector": "Software & IT Services"
+  },
+  "BELL.JK": {
+    "company_name": "PT Trisula Textile Industries Tbk",
+    "symbol": "BELL.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Apparel & Luxury Goods"
+  },
+  "BGTG.JK": {
+    "company_name": "PT Bank Ganesha Tbk.",
+    "symbol": "BGTG.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BIKE.JK": {
+    "company_name": "PT Sepeda Bersama Indonesia Tbk",
+    "symbol": "BIKE.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Leisure Goods"
+  },
+  "BIMA.JK": {
+    "company_name": "Primarindo Asia Infrastructure Tbk",
+    "symbol": "BIMA.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Apparel & Luxury Goods"
+  },
+  "BINA.JK": {
+    "company_name": "PT Bank Ina Perdana Tbk.",
+    "symbol": "BINA.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BIPI.JK": {
+    "company_name": "PT Astrindo Nusantara Infrastruktur Tbk.",
+    "symbol": "BIPI.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "BIPP.JK": {
+    "company_name": "Bhuwanatala Indah Permai Tbk",
+    "symbol": "BIPP.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
+  },
+  "BISI.JK": {
+    "company_name": "BISI INTERNATIONAL Tbk",
+    "symbol": "BISI.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "BKDP.JK": {
+    "company_name": "Bukit Darmo Property Tbk",
+    "symbol": "BKDP.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
+  },
+  "BLES.JK": {
+    "company_name": "PT Superior Prima Sukses Tbk",
+    "symbol": "BLES.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "BLTA.JK": {
+    "company_name": "Berlian Laju Tanker Tbk",
+    "symbol": "BLTA.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Logistics & Deliveries"
+  },
+  "BMAS.JK": {
+    "company_name": "PT Bank Maspion Indonesia Tbk.",
+    "symbol": "BMAS.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BMRI.JK": {
+    "company_name": "PT Bank Mandiri (Persero) Tbk",
+    "symbol": "BMRI.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BNII.JK": {
+    "company_name": "PT Bank Maybank Indonesia Tbk",
+    "symbol": "BNII.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BNLI.JK": {
+    "company_name": "Bank Permata Tbk",
+    "symbol": "BNLI.JK",
+    "sector": "Financials",
+    "sub_sector": "Banks"
+  },
+  "BOAT.JK": {
+    "company_name": "PT Newport Marine Services Tbk",
+    "symbol": "BOAT.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "BOGA.JK": {
+    "company_name": "PT Apollo Global Interactive Tbk",
+    "symbol": "BOGA.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Retailing"
+  },
+  "BPFI.JK": {
+    "company_name": "PT Woori Finance Indonesia Tbk",
+    "symbol": "BPFI.JK",
+    "sector": "Financials",
+    "sub_sector": "Financing Service"
+  },
+  "BPII.JK": {
+    "company_name": "PT Batavia Prosperindo Internasional Tbk.",
+    "symbol": "BPII.JK",
+    "sector": "Financials",
+    "sub_sector": "Holding & Investment Companies"
+  },
+  "BRAM.JK": {
+    "company_name": "Indo Kordsa Tbk",
+    "symbol": "BRAM.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Automobiles & Components"
+  },
+  "BRMS.JK": {
+    "company_name": "Bumi Resources Minerals Tbk",
+    "symbol": "BRMS.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "BRRC.JK": {
+    "company_name": "PT Raja Roti Cemerlang Tbk",
+    "symbol": "BRRC.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "BSML.JK": {
+    "company_name": "PT Bintang Samudera Mandiri Lines Tbk",
+    "symbol": "BSML.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "BTEL.JK": {
+    "company_name": "Bakrie Telecom Tbk",
+    "symbol": "BTEL.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Telecommunication"
+  },
+  "BUKK.JK": {
+    "company_name": "Bukaka Teknik Utama Tbk",
+    "symbol": "BUKK.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Heavy Constructions & Civil Engineering"
+  },
+  "BUMI.JK": {
+    "company_name": "Bumi Resources Tbk",
+    "symbol": "BUMI.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "BWPT.JK": {
+    "company_name": "Eagle High Plantations Tbk",
+    "symbol": "BWPT.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "CANI.JK": {
+    "company_name": "PT Capitol Nusantara Indonesia Tbk.",
+    "symbol": "CANI.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "CARS.JK": {
+    "company_name": "PT Industri dan Perdagangan Bintraco Dharma Tbk",
+    "symbol": "CARS.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Retailing"
+  },
+  "CASS.JK": {
+    "company_name": "Cahaya Aero Services Tbk",
+    "symbol": "CASS.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Transportation Infrastructure"
+  },
+  "CHEK.JK": {
+    "company_name": "PT Diastika Biotekindo Tbk",
+    "symbol": "CHEK.JK",
+    "sector": "Healthcare",
+    "sub_sector": "Healthcare Equipment & Providers"
+  },
+  "CHEM.JK": {
+    "company_name": "PT Chemstar Indonesia Tbk",
+    "symbol": "CHEM.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "CMPP.JK": {
+    "company_name": "PT AirAsia Indonesia Tbk",
+    "symbol": "CMPP.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Transportation"
+  },
+  "CNKO.JK": {
+    "company_name": "Exploitasi Energi Indonesia Tbk",
+    "symbol": "CNKO.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "COAL.JK": {
+    "company_name": "PT Black Diamond Resources Tbk",
+    "symbol": "COAL.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "COIN.JK": {
+    "company_name": "PT Indokripto Koin Semesta Tbk",
+    "symbol": "COIN.JK",
+    "sector": "Financials",
+    "sub_sector": "Holding & Investment Companies"
+  },
+  "CSIS.JK": {
+    "company_name": "PT Cahayasakti Investindo Sukses Tbk",
+    "symbol": "CSIS.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
   },
   "ABMM.JK": {
     "company_name": "ABM Investama Tbk",
@@ -2446,6 +2404,12 @@
     "symbol": "AMMN.JK",
     "sector": "Basic Materials",
     "sub_sector": "Basic Materials"
+  },
+  "ANDA.JK": {
+    "company_name": "PT Andalan Artha Primanusa Tbk",
+    "symbol": "ANDA.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
   },
   "ANTM.JK": {
     "company_name": "Aneka Tambang Tbk.",
@@ -2730,7 +2694,7 @@
     "sub_sector": "Food & Beverage"
   },
   "DGIK.JK": {
-    "company_name": "Nusa Konstruksi Enjiniring  Tbk",
+    "company_name": "Nusa Konstruksi Enjiniring Tbk",
     "symbol": "DGIK.JK",
     "sector": "Infrastructures",
     "sub_sector": "Heavy Constructions & Civil Engineering"
@@ -3587,90 +3551,6 @@
     "sector": "Financials",
     "sub_sector": "Financing Service"
   },
-  "WAPO.JK": {
-    "company_name": "Wahana Pronatural Tbk",
-    "symbol": "WAPO.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "WEGE.JK": {
-    "company_name": "PT Wijaya Karya Bangunan Gedung Tbk",
-    "symbol": "WEGE.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Heavy Constructions & Civil Engineering"
-  },
-  "SMKM.JK": {
-    "company_name": "PT Sumber Mas Konstruksi Tbk",
-    "symbol": "SMKM.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Heavy Constructions & Civil Engineering"
-  },
-  "SMAR.JK": {
-    "company_name": "PT Sinar Mas Agro Resources and Technology Tbk",
-    "symbol": "SMAR.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "SLIS.JK": {
-    "company_name": "PT Gaya Abadi Sempurna Tbk",
-    "symbol": "SLIS.JK",
-    "sector": "Consumer Cyclicals",
-    "sub_sector": "Retailing"
-  },
-  "SGER.JK": {
-    "company_name": "PT Sumber Global Energy Tbk",
-    "symbol": "SGER.JK",
-    "sector": "Energy",
-    "sub_sector": "Oil, Gas & Coal"
-  },
-  "SEMA.JK": {
-    "company_name": "PT Semacom Integrated Tbk",
-    "symbol": "SEMA.JK",
-    "sector": "Energy",
-    "sub_sector": "Alternative Energy"
-  },
-  "SDMU.JK": {
-    "company_name": "Sidomulyo Selaras Tbk",
-    "symbol": "SDMU.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Logistics & Deliveries"
-  },
-  "SCCO.JK": {
-    "company_name": "PT Supreme Cable Manufacturing & Commerce Tbk",
-    "symbol": "SCCO.JK",
-    "sector": "Industrials",
-    "sub_sector": "Industrial Goods"
-  },
-  "SAPX.JK": {
-    "company_name": "PT Satria Antaran Prima Tbk",
-    "symbol": "SAPX.JK",
-    "sector": "Transportation & Logistic",
-    "sub_sector": "Logistics & Deliveries"
-  },
-  "SAME.JK": {
-    "company_name": "Sarana Meditama Metropolitan Tbk",
-    "symbol": "SAME.JK",
-    "sector": "Healthcare",
-    "sub_sector": "Healthcare Equipment & Providers"
-  },
-  "ROTI.JK": {
-    "company_name": "PT Nippon Indosari Corpindo Tbk",
-    "symbol": "ROTI.JK",
-    "sector": "Consumer Non-Cyclicals",
-    "sub_sector": "Food & Beverage"
-  },
-  "RONY.JK": {
-    "company_name": "PT Aracord Nusantara Group Tbk",
-    "symbol": "RONY.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Heavy Constructions & Civil Engineering"
-  },
-  "RELI.JK": {
-    "company_name": "Reliance Sekuritas Indonesia Tbk",
-    "symbol": "RELI.JK",
-    "sector": "Financials",
-    "sub_sector": "Investment Service"
-  },
   "RDTX.JK": {
     "company_name": "Roda Vivatex Tbk",
     "symbol": "RDTX.JK",
@@ -4169,6 +4049,12 @@
     "sector": "Infrastructures",
     "sub_sector": "Transportation Infrastructure"
   },
+  "IPAC.JK": {
+    "company_name": "PT Era Graharealty Tbk",
+    "symbol": "IPAC.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
+  },
   "IOTF.JK": {
     "company_name": "PT Sumber Sinergi Makmur Tbk",
     "symbol": "IOTF.JK",
@@ -4208,12 +4094,6 @@
   "IKBI.JK": {
     "company_name": "Sumi Indo Kabel Tbk",
     "symbol": "IKBI.JK",
-    "sector": "Industrials",
-    "sub_sector": "Industrial Goods"
-  },
-  "IKAI.JK": {
-    "company_name": "Intikeramik Alamasri Industri Tbk",
-    "symbol": "IKAI.JK",
     "sector": "Industrials",
     "sub_sector": "Industrial Goods"
   },
@@ -4295,17 +4175,71 @@
     "sector": "Consumer Non-Cyclicals",
     "sub_sector": "Food & Beverage"
   },
-  "IPAC.JK": {
-    "company_name": "PT Era Graharealty Tbk",
-    "symbol": "IPAC.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
-  },
   "GTSI.JK": {
     "company_name": "PT GTS Internasional Tbk",
     "symbol": "GTSI.JK",
     "sector": "Energy",
     "sub_sector": "Oil, Gas & Coal"
+  },
+  "GTRA.JK": {
+    "company_name": "PT Grahaprima Suksesmandiri Tbk",
+    "symbol": "GTRA.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Logistics & Deliveries"
+  },
+  "GSMF.JK": {
+    "company_name": "Equity Development Investment Tbk",
+    "symbol": "GSMF.JK",
+    "sector": "Financials",
+    "sub_sector": "Holding & Investment Companies"
+  },
+  "GRPH.JK": {
+    "company_name": "PT Griptha Putra Persada Tbk",
+    "symbol": "GRPH.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Consumer Services"
+  },
+  "GRIA.JK": {
+    "company_name": "PT Ingria Pratama Capitalindo Tbk",
+    "symbol": "GRIA.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
+  },
+  "GPSO.JK": {
+    "company_name": "PT Geoprima Solusi Tbk",
+    "symbol": "GPSO.JK",
+    "sector": "Industrials",
+    "sub_sector": "Industrial Goods"
+  },
+  "GOLD.JK": {
+    "company_name": "PT Visi Telekomunikasi Infrastruktur Tbk",
+    "symbol": "GOLD.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Telecommunication"
+  },
+  "GMTD.JK": {
+    "company_name": "Gowa Makassar Tourism Development Tbk",
+    "symbol": "GMTD.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
+  },
+  "GGRP.JK": {
+    "company_name": "PT Gunung Raja Paksi Tbk",
+    "symbol": "GGRP.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "GEMS.JK": {
+    "company_name": "Golden Energy Mines Tbk",
+    "symbol": "GEMS.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "IKAI.JK": {
+    "company_name": "Intikeramik Alamasri Industri Tbk",
+    "symbol": "IKAI.JK",
+    "sector": "Industrials",
+    "sub_sector": "Industrial Goods"
   },
   "ZBRA.JK": {
     "company_name": "PT Dosni Roha Indonesia Tbk",
@@ -4366,6 +4300,12 @@
     "symbol": "VERN.JK",
     "sector": "Consumer Cyclicals",
     "sub_sector": "Media & Entertainment"
+  },
+  "GDST.JK": {
+    "company_name": "Gunawan Dianjaya Steel Tbk",
+    "symbol": "GDST.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
   },
   "UVCR.JK": {
     "company_name": "PT Trimegah Karya Pratama Tbk",
@@ -4535,11 +4475,113 @@
     "sector": "Basic Materials",
     "sub_sector": "Basic Materials"
   },
-  "IPPE.JK": {
-    "company_name": "PT Indo Pureco Pratama Tbk",
-    "symbol": "IPPE.JK",
+  "SMKM.JK": {
+    "company_name": "PT Sumber Mas Konstruksi Tbk",
+    "symbol": "SMKM.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Heavy Constructions & Civil Engineering"
+  },
+  "SMAR.JK": {
+    "company_name": "PT Sinar Mas Agro Resources and Technology Tbk",
+    "symbol": "SMAR.JK",
     "sector": "Consumer Non-Cyclicals",
     "sub_sector": "Food & Beverage"
+  },
+  "SLIS.JK": {
+    "company_name": "PT Gaya Abadi Sempurna Tbk",
+    "symbol": "SLIS.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Retailing"
+  },
+  "SGER.JK": {
+    "company_name": "PT Sumber Global Energy Tbk",
+    "symbol": "SGER.JK",
+    "sector": "Energy",
+    "sub_sector": "Oil, Gas & Coal"
+  },
+  "SEMA.JK": {
+    "company_name": "PT Semacom Integrated Tbk",
+    "symbol": "SEMA.JK",
+    "sector": "Energy",
+    "sub_sector": "Alternative Energy"
+  },
+  "SDMU.JK": {
+    "company_name": "Sidomulyo Selaras Tbk",
+    "symbol": "SDMU.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Logistics & Deliveries"
+  },
+  "SCCO.JK": {
+    "company_name": "PT Supreme Cable Manufacturing & Commerce Tbk",
+    "symbol": "SCCO.JK",
+    "sector": "Industrials",
+    "sub_sector": "Industrial Goods"
+  },
+  "SAPX.JK": {
+    "company_name": "PT Satria Antaran Prima Tbk",
+    "symbol": "SAPX.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Logistics & Deliveries"
+  },
+  "SAME.JK": {
+    "company_name": "Sarana Meditama Metropolitan Tbk",
+    "symbol": "SAME.JK",
+    "sector": "Healthcare",
+    "sub_sector": "Healthcare Equipment & Providers"
+  },
+  "ROTI.JK": {
+    "company_name": "PT Nippon Indosari Corpindo Tbk",
+    "symbol": "ROTI.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "RONY.JK": {
+    "company_name": "PT Aracord Nusantara Group Tbk",
+    "symbol": "RONY.JK",
+    "sector": "Infrastructures",
+    "sub_sector": "Heavy Constructions & Civil Engineering"
+  },
+  "RELI.JK": {
+    "company_name": "Reliance Sekuritas Indonesia Tbk",
+    "symbol": "RELI.JK",
+    "sector": "Financials",
+    "sub_sector": "Investment Service"
+  },
+  "INCI.JK": {
+    "company_name": "Intanwijaya Internasional Tbk",
+    "symbol": "INCI.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "PTMR.JK": {
+    "company_name": "PT Master Print Tbk",
+    "symbol": "PTMR.JK",
+    "sector": "Basic Materials",
+    "sub_sector": "Basic Materials"
+  },
+  "PTPS.JK": {
+    "company_name": "PT Pulau Subur Tbk",
+    "symbol": "PTPS.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Food & Beverage"
+  },
+  "PTSP.JK": {
+    "company_name": "Pioneerindo Gourmet International Tbk",
+    "symbol": "PTSP.JK",
+    "sector": "Consumer Cyclicals",
+    "sub_sector": "Consumer Services"
+  },
+  "PURA.JK": {
+    "company_name": "PT Putra Rajawali Kencana Tbk",
+    "symbol": "PURA.JK",
+    "sector": "Transportation & Logistic",
+    "sub_sector": "Logistics & Deliveries"
+  },
+  "PURI.JK": {
+    "company_name": "PT Puri Global Sukses Tbk",
+    "symbol": "PURI.JK",
+    "sector": "Properties & Real Estate",
+    "sub_sector": "Properties & Real Estate"
   },
   "PWON.JK": {
     "company_name": "Pakuwon Jati Tbk",
@@ -5267,6 +5309,12 @@
     "sector": "Consumer Non-Cyclicals",
     "sub_sector": "Food & Staples Retailing"
   },
+  "BUAT.JK": {
+    "company_name": "PT Bumi Atsiri Prima Tbk",
+    "symbol": "BUAT.JK",
+    "sector": "Consumer Non-Cyclicals",
+    "sub_sector": "Nondurable Household Products"
+  },
   "BVIC.JK": {
     "company_name": "Bank Victoria International Tbk",
     "symbol": "BVIC.JK",
@@ -5615,46 +5663,10 @@
     "sector": "Basic Materials",
     "sub_sector": "Basic Materials"
   },
-  "INCI.JK": {
-    "company_name": "Intanwijaya Internasional Tbk",
-    "symbol": "INCI.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "INCO.JK": {
-    "company_name": "Vale Indonesia Tbk",
-    "symbol": "INCO.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "INDY.JK": {
-    "company_name": "Indika Energy Tbk",
-    "symbol": "INDY.JK",
+  "PTIS.JK": {
+    "company_name": "Indo Straits Tbk",
+    "symbol": "PTIS.JK",
     "sector": "Energy",
     "sub_sector": "Oil, Gas & Coal"
-  },
-  "INET.JK": {
-    "company_name": "PT Sinergi Inti Andalan Prima Tbk",
-    "symbol": "INET.JK",
-    "sector": "Infrastructures",
-    "sub_sector": "Telecommunication"
-  },
-  "INRU.JK": {
-    "company_name": "Toba Pulp Lestari Tbk",
-    "symbol": "INRU.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "INTP.JK": {
-    "company_name": "Indocement Tunggal Prakarsa Tbk",
-    "symbol": "INTP.JK",
-    "sector": "Basic Materials",
-    "sub_sector": "Basic Materials"
-  },
-  "PURI.JK": {
-    "company_name": "PT Puri Global Sukses Tbk",
-    "symbol": "PURI.JK",
-    "sector": "Properties & Real Estate",
-    "sub_sector": "Properties & Real Estate"
   }
 }
